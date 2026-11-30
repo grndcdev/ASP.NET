@@ -55,3 +55,17 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor filess
+.vscode/
+.vs/
+.idea/
+*.swp
+*.swo 
+*.log
+*.user
