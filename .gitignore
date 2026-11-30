@@ -52,11 +52,11 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 
-# Editor filess
+# Editor files
+*.user
 .vscode/
 .vs/
 .idea/
 *.swp
 *.swo 
 *.log
-*.user
