@@ -15,7 +15,8 @@ class Program
         //InterpolationAndLiteral();
         //StringBuilderDemo();
         //WorkingWithArrays();
-        PadAndTrim();
+        //PadAndTrim();
+        GettingATestString();
 
     }
     private static void StringConversion()
@@ -132,6 +133,16 @@ class Program
 
         Console.WriteLine(testString.Trim());
 
+
+    }
+
+    private static void GettingATestString() 
+    {
+        string testString = "I am the one guy here";
+        string result;
+
+        result = testString.Substring(0);
+        Console.WriteLine(result);
 
     }
 }
