@@ -60,9 +60,9 @@ internal class Program
     // Linq Required.
     private static Dictionary<string, int> CountWordslinq(string input)
     {
-        char[] separator = { ' ', ',', ':', ';', '?', '!' };
-
         if (string.IsNullOrWhiteSpace(input)) { return new Dictionary<string, int>(); }
+
+        char[] separator = { ' ', ',', ':', ';', '?', '!' };
 
         string[] words = input.Split(separator, StringSplitOptions.RemoveEmptyEntries);
 
