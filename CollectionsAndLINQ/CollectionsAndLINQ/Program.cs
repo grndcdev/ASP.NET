@@ -1,4 +1,7 @@
-﻿using System.Globalization;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.Net.Http.Headers;
+using System.Runtime.Intrinsics.X86;
 using System.Xml.XPath;
 
 internal class Program
@@ -7,55 +10,68 @@ internal class Program
     {
         Dictionary<string, int> count;
 
-        //count = CountWords("The quick brown fow jumps over the lazy dog. The fox!");
+        //count = CountWords("The quick brown fox jumps over the lazy dog. The fox!");
         //count = CountWords(" ");
         //count = CountWords("");
         //count = CountWords(null);
-        //CountWords("Hello, hello HELLO! hello?");
-        count = CountWords("a,b,c;d:e");
+        //count = CountWords("Hello, hello HELLO! hello?");
+        //count = CountWords("a,b,c;d:e");
 
-        foreach (var kv in count) 
+        count = CountWordslinq("The quick brown fow jumps over the lazy dog. The fox!");
+        //count = CountWordslinq(" ");
+        //count = CountWordslinq("");
+        //count = CountWordslinq(null);
+        //count = CountWordslinq("Hello, hello HELLO! hello?");
+        //count = CountWordslinq("a,b,c;d:e");
+
+        foreach (var kv in count)
         {
-            Console.WriteLine($"Key: {kv.Key} -- Count: {kv.Value}");
-            
+            Console.WriteLine($"The Word is: {kv.Key} \nNumber: {kv.Value}");
         }
-
-        //CountWordslinq("The quick brown fow jumps over the lazy dog. The fox!");
     }
 
     // No LINQ used, only loops.
-    private static Dictionary<string, int>? CountWords(String input) 
+    private static Dictionary<string, int>? CountWords(string input) 
     {
-        var results = new Dictionary<string, int>(StringComparer.CurrentCultureIgnoreCase);
+        var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
-        char[] seprators = {',','.', '?', ';', '!',' ', ':'};
+        char[] separator = {' ', ',',':',';','?','!'};
 
-        if (String.IsNullOrWhiteSpace(input)) 
-        {
-            return results;
-        }
+        if (String.IsNullOrEmpty(input)) { return result; }
 
-        var words = input.Split(seprators, StringSplitOptions.RemoveEmptyEntries);
+        var words = input.Split(separator, StringSplitOptions.RemoveEmptyEntries);
 
         foreach (var w in words) 
         {
-            if (results.TryGetValue(w, out int count))
+            if (result.TryGetValue(w, out int count))
             {
-                results[w] = count + 1;
+                result[w] = count + 1;
             }
             else 
             {
-                results.Add(w, 1);
+                result.Add(w, 1);
             }
         }
-        return results;
+
+        return result;
 
     }
 
-    //// Linq Required.
-    //private static Dictionary<string, int> CountWordslinq(String input)
-    //{
+    // Linq Required.
+    private static Dictionary<string, int> CountWordslinq(string input)
+    {
+        char[] separator = { ' ', ',', ':', ';', '?', '!' };
 
+        var words = input.Split(separator, StringSplitOptions.RemoveEmptyEntries);
 
-    //}
+        if (String.IsNullOrWhiteSpace(input))
+        {
+            return new Dictionary<string, int>();
+        }
+
+        return words
+            .Select(w => w)
+            .GroupBy(w => w, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.Count());
+    }
 }
