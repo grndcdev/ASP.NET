@@ -62,11 +62,11 @@ internal class Program
     {
         char[] separator = { ' ', ',', ':', ';', '?', '!' };
 
-        if (String.IsNullOrWhiteSpace(input)) { return new Dictionary<string, int>(); }
+        if (string.IsNullOrWhiteSpace(input)) { return new Dictionary<string, int>(); }
 
         string[] words = input.Split(separator, StringSplitOptions.RemoveEmptyEntries);
 
-        return words.Select(w => w).GroupBy(w => w, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.Count());
+        return words.GroupBy(w => w, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.Count());
 
     }
 }
