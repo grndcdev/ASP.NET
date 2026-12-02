@@ -62,7 +62,7 @@ internal class Program
     {
         char[] separator = { ' ', ',', ':', ';', '?', '!' };
 
-        if (String.IsNullOrWhiteSpace(input)) { return new Dictionary<string, int>(); };
+        if (String.IsNullOrWhiteSpace(input)) { return new Dictionary<string, int>(); }
 
         string[] words = input.Split(separator, StringSplitOptions.RemoveEmptyEntries);
 
