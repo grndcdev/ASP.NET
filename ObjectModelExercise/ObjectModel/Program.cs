@@ -20,7 +20,7 @@ class Circle : IShape
 
     public double Area() 
     {
-        return Math.PI * Math.Pow(_radius, 2);
+        return Math.PI * _radius * _radius;
     }
 }
 
@@ -82,7 +82,7 @@ class Program
 
     }
 
-    public static IShape? Largest(IEnumerable<IShape>? shapes)
+    private static IShape? Largest(IEnumerable<IShape>? shapes)
     {
         if (shapes == null) 
         {
